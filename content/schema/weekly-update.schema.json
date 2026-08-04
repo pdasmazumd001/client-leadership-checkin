@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "WeeklyUpdate",
+  "type": "object",
+  "required": [
+    "weekOf",
+    "weekNumber",
+    "reportDate",
+    "executiveSummary",
+    "overallStatus",
+    "timeline",
+    "achievements",
+    "inFlightTasks",
+    "upcomingMilestones",
+    "risks",
+    "nextWeekFocus"
+  ],
+  "properties": {
+    "weekOf": { "type": "string", "format": "date" },
+    "weekNumber": { "type": "integer", "minimum": 1 },
+    "reportDate": { "type": "string", "format": "date" },
+    "executiveSummary": { "type": "string", "minLength": 10 },
+    "overallStatus": { "enum": ["green", "yellow", "red"] },
+    "timeline": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "startDate", "endDate", "status", "progressPercent"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "startDate": { "type": "string", "format": "date" },
+          "endDate": { "type": "string", "format": "date" },
+          "status": { "enum": ["completed", "in_progress", "upcoming"] },
+          "progressPercent": { "type": "integer", "minimum": 0, "maximum": 100 }
+        }
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "description", "date"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+    "inFlightTasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "owner", "status", "dueDate"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "owner": { "type": "string" },
+          "status": { "enum": ["on_track", "at_risk", "blocked", "complete"] },
+          "dueDate": { "type": "string", "format": "date" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "upcomingMilestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "targetDate", "description", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "targetDate": { "type": "string", "format": "date" },
+          "description": { "type": "string" },
+          "status": { "enum": ["upcoming", "at_risk", "completed"] }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "level", "description", "mitigation", "owner"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "level": { "enum": ["none", "low", "medium", "high"] },
+          "description": { "type": "string" },
+          "mitigation": { "type": "string" },
+          "owner": { "type": "string" }
+        }
+      }
+    },
+    "nextWeekFocus": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
