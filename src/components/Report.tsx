@@ -1,89 +1,59 @@
-import type { WeeklyUpdate } from "@/lib/types";
-import { Achievements } from "./Achievements";
+import { Suspense } from "react";
+import type { TabId, WeeklyUpdate } from "@/lib/types";
+import type { MilestonesCatalog, SprintConfig } from "@/lib/types";
 import { Header } from "./Header";
-import { InFlightTasks } from "./InFlightTasks";
-import { Milestones } from "./Milestones";
-import { RiskIndicators } from "./RiskIndicators";
-import { Timeline } from "./Timeline";
+import { TabNav } from "./TabNav";
 import { WeekSelector } from "./WeekSelector";
+import { MilestonesTab } from "./tabs/MilestonesTab";
+import { OverviewTab } from "./tabs/OverviewTab";
+import { SprintTimelineTab } from "./tabs/SprintTimelineTab";
 
 interface ReportProps {
   clientName: string;
   projectName: string;
-  engagementLead: string;
-  projectStart: string;
-  projectEnd: string;
   update: WeeklyUpdate;
   allWeeks: Array<{
     weekOf: string;
     weekNumber: number;
     overallStatus: "green" | "yellow" | "red";
   }>;
+  activeTab: TabId;
+  sprintConfig: SprintConfig;
+  milestonesCatalog: MilestonesCatalog;
 }
 
 export function Report({
   clientName,
   projectName,
-  engagementLead,
-  projectStart,
-  projectEnd,
   update,
   allWeeks,
+  activeTab,
+  sprintConfig,
+  milestonesCatalog,
 }: ReportProps) {
   return (
-    <div className="min-h-screen bg-slate-100">
-      <Header
-        clientName={clientName}
-        projectName={projectName}
-        engagementLead={engagementLead}
-        update={update}
-      />
+    <div className="min-h-screen bg-[var(--background)]">
+      <Header projectName={projectName} update={update} />
       <WeekSelector weeks={allWeeks} activeWeek={update.weekOf} />
+      <Suspense fallback={<div className="h-12 bg-navy-950" />}>
+        <TabNav />
+      </Suspense>
 
       <main className="mx-auto max-w-6xl px-6 py-8">
-        <section className="mb-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="mb-2 text-lg font-semibold text-slate-900">
-            Executive Summary
-          </h2>
-          <p className="leading-relaxed text-slate-700">
-            {update.executiveSummary}
-          </p>
-        </section>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Timeline
-            phases={update.timeline}
-            projectStart={projectStart}
-            projectEnd={projectEnd}
+        {activeTab === "overview" && <OverviewTab update={update} />}
+        {activeTab === "timeline" && (
+          <SprintTimelineTab
+            config={sprintConfig}
+            checkInWeekOf={update.weekOf}
           />
-          <RiskIndicators risks={update.risks} />
-        </div>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Achievements achievements={update.achievements} />
-          <Milestones milestones={update.upcomingMilestones} />
-        </div>
-
-        <div className="mt-6">
-          <InFlightTasks tasks={update.inFlightTasks} />
-        </div>
-
-        {update.nextWeekFocus.length > 0 && (
-          <section className="mt-6 rounded-xl border border-brand-200 bg-brand-50 p-6">
-            <h2 className="mb-3 text-lg font-semibold text-brand-900">
-              Next Week Focus
-            </h2>
-            <ul className="list-inside list-disc space-y-1 text-sm text-brand-800">
-              {update.nextWeekFocus.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
+        )}
+        {activeTab === "milestones" && (
+          <MilestonesTab catalog={milestonesCatalog} />
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        Confidential · {clientName} · Week {update.weekNumber} Report
+      <footer className="border-t border-navy-200 bg-white py-6 text-center text-xs text-slate-500">
+        Confidential · Week {update.weekNumber} Report
       </footer>
     </div>
   );

@@ -1,0 +1,71 @@
+{
+  "intro": "Milestone and deliverable details will be populated in upcoming updates. Below is a preview structure for Project Monarch FSC Functional Build.",
+  "groups": [
+    {
+      "id": "grp-design",
+      "name": "Design & Blueprint",
+      "deliverables": [
+        {
+          "id": "del-1",
+          "title": "Target-State Process Design Sign-off",
+          "targetDate": "2026-06-26",
+          "owner": "Design Lead",
+          "status": "completed",
+          "description": "FSC process flows and solution blueprint approved by client SMEs."
+        },
+        {
+          "id": "del-2",
+          "title": "Functional Specification Pack",
+          "targetDate": "2026-07-17",
+          "owner": "Solution Architect",
+          "status": "completed",
+          "description": "Detailed functional specs for build workstreams."
+        }
+      ]
+    },
+    {
+      "id": "grp-build",
+      "name": "Build & Configuration",
+      "deliverables": [
+        {
+          "id": "del-3",
+          "title": "Core FSC Configuration — Sprint 3",
+          "targetDate": "2026-08-07",
+          "owner": "Build Lead",
+          "status": "in_progress",
+          "description": "Primary FSC functional configuration and unit validation."
+        },
+        {
+          "id": "del-4",
+          "title": "Integration Layer MVP",
+          "targetDate": "2026-08-28",
+          "owner": "Technical Lead",
+          "status": "upcoming",
+          "description": "Placeholder — integration endpoints and middleware deliverables to be defined."
+        }
+      ]
+    },
+    {
+      "id": "grp-test",
+      "name": "Testing & Data",
+      "deliverables": [
+        {
+          "id": "del-5",
+          "title": "SIT Cycle 1 Entry",
+          "targetDate": "2026-09-04",
+          "owner": "Test Lead",
+          "status": "upcoming",
+          "description": "Placeholder — system integration test entry criteria and scope."
+        },
+        {
+          "id": "del-6",
+          "title": "Data Mapping Sign-off",
+          "targetDate": "2026-09-18",
+          "owner": "Data Lead",
+          "status": "at_risk",
+          "description": "Placeholder — entity mapping and transformation rules for migration."
+        }
+      ]
+    }
+  ]
+}

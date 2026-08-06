@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Leadership Check-In",
-  description: "Weekly client leadership status report",
+  title: "Project Monarch · PwC Leadership Check-In",
+  description: "Weekly leadership status report — Project Monarch FSC Functional Build",
 };
 
 export default function RootLayout({

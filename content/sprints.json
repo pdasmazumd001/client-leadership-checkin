@@ -1,0 +1,76 @@
+{
+  "currentSprintId": "sprint-8-resumed",
+  "pencilsDown": {
+    "startDate": "2026-07-09",
+    "endDate": "2026-07-24",
+    "label": "Pencils Down",
+    "description": "Change freeze — no net-new scope; defect remediation and regression readiness."
+  },
+  "sprints": [
+    {
+      "id": "sprint-7",
+      "number": 7,
+      "label": "Sprint 7",
+      "startDate": "2026-06-08",
+      "endDate": "2026-06-26",
+      "status": "completed",
+      "features": ["User Lookups", "Advisor Financials"]
+    },
+    {
+      "id": "sprint-8-phase-1",
+      "number": 8,
+      "label": "Sprint 8",
+      "startDate": "2026-06-29",
+      "endDate": "2026-07-24",
+      "status": "completed",
+      "includesPencilsDown": true,
+      "features": [
+        "Sales Support Opportunities",
+        "Business Account Financials"
+      ]
+    },
+    {
+      "id": "sprint-8-resumed",
+      "number": 8,
+      "label": "Sprint 8 (Resumed)",
+      "startDate": "2026-07-27",
+      "endDate": "2026-08-07",
+      "status": "in_progress",
+      "features": [
+        "Sales Support Opportunities",
+        "Business Account Financials"
+      ]
+    },
+    {
+      "id": "sprint-9",
+      "number": 9,
+      "label": "Sprint 9",
+      "startDate": "2026-08-10",
+      "endDate": "2026-08-28",
+      "status": "upcoming",
+      "features": [
+        "Core Sales Opportunities",
+        "Funnel Forecast",
+        "Advisor 360"
+      ]
+    },
+    {
+      "id": "sprint-10",
+      "number": 10,
+      "label": "Sprint 10",
+      "startDate": "2026-08-31",
+      "endDate": "2026-09-18",
+      "status": "upcoming",
+      "features": ["Funnel Forecast", "Advisor 360"]
+    },
+    {
+      "id": "lean-pm-test-support",
+      "label": "Lean PM Test Support",
+      "startDate": "2026-09-18",
+      "endDate": "2026-10-02",
+      "status": "upcoming",
+      "weekWeight": 2,
+      "features": ["PM Testing Deliverable", "SDD Deliverable"]
+    }
+  ]
+}

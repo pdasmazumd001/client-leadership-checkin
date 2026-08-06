@@ -1,4 +1,8 @@
-export type RiskLevel = "none" | "low" | "medium" | "high";
+export type RiskLevel = "critical" | "high" | "medium" | "low";
+
+export type WorkstreamId = "design" | "build" | "testing" | "data_mapping";
+
+export type TabId = "overview" | "timeline" | "milestones";
 
 export interface ProjectMeta {
   clientName: string;
@@ -8,13 +12,12 @@ export interface ProjectMeta {
   targetEndDate: string;
 }
 
-export interface TimelinePhase {
-  id: string;
+export interface WorkstreamStatus {
+  id: WorkstreamId;
   name: string;
-  startDate: string;
-  endDate: string;
-  status: "completed" | "in_progress" | "upcoming";
-  progressPercent: number;
+  status: "green" | "yellow" | "red";
+  summary: string;
+  highlights: string[];
 }
 
 export interface Achievement {
@@ -23,23 +26,6 @@ export interface Achievement {
   description: string;
   date: string;
   impact?: string;
-}
-
-export interface InFlightTask {
-  id: string;
-  title: string;
-  owner: string;
-  status: "on_track" | "at_risk" | "blocked" | "complete";
-  dueDate: string;
-  notes?: string;
-}
-
-export interface Milestone {
-  id: string;
-  title: string;
-  targetDate: string;
-  description: string;
-  status: "upcoming" | "at_risk" | "completed";
 }
 
 export interface RiskIndicator {
@@ -57,12 +43,9 @@ export interface WeeklyUpdate {
   reportDate: string;
   executiveSummary: string;
   overallStatus: "green" | "yellow" | "red";
-  timeline: TimelinePhase[];
   achievements: Achievement[];
-  inFlightTasks: InFlightTask[];
-  upcomingMilestones: Milestone[];
+  workstreams: WorkstreamStatus[];
   risks: RiskIndicator[];
-  nextWeekFocus: string[];
 }
 
 export interface WeeklyUpdateIndex {
@@ -72,4 +55,73 @@ export interface WeeklyUpdateIndex {
     reportDate: string;
     overallStatus: "green" | "yellow" | "red";
   }>;
+}
+
+export interface PencilsDownPeriod {
+  startDate: string;
+  endDate: string;
+  label: string;
+  description?: string;
+}
+
+export interface SprintDefinition {
+  id: string;
+  number?: number;
+  label: string;
+  startDate: string;
+  endDate: string;
+  status: "completed" | "in_progress" | "upcoming";
+  features: string[];
+  includesPencilsDown?: boolean;
+  weekWeight?: number;
+}
+
+export interface SprintConfig {
+  sprints: SprintDefinition[];
+  pencilsDown: PencilsDownPeriod;
+  currentSprintId: string;
+}
+
+export interface Deliverable {
+  id: string;
+  title: string;
+  targetDate: string;
+  owner: string;
+  status: "completed" | "in_progress" | "upcoming" | "at_risk";
+  description: string;
+}
+
+export interface MilestoneGroup {
+  id: string;
+  name: string;
+  deliverables: Deliverable[];
+}
+
+export interface MilestonesCatalog {
+  intro: string;
+  groups: MilestoneGroup[];
+}
+
+export interface SprintWeekDay {
+  date: string;
+  label: string;
+  isPencilsDown: boolean;
+}
+
+export interface SprintWeek {
+  weekNumber: number;
+  days: SprintWeekDay[];
+}
+
+export interface Sprint {
+  id: string;
+  number?: number;
+  label: string;
+  startDate: string;
+  endDate: string;
+  weeks: SprintWeek[];
+  status: "completed" | "in_progress" | "upcoming";
+  features: string[];
+  includesPencilsDown?: boolean;
+  weekWeight?: number;
 }

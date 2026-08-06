@@ -1,11 +1,19 @@
 import { Report } from "@/components/Report";
 import {
   getLatestUpdate,
+  getMilestonesCatalog,
   getProjectMeta,
+  getSprintConfig,
   getUpdateIndex,
+  parseTab,
 } from "@/lib/updates";
 
-export default function HomePage() {
+interface HomePageProps {
+  searchParams: Promise<{ tab?: string }>;
+}
+
+export default async function HomePage({ searchParams }: HomePageProps) {
+  const { tab: tabParam } = await searchParams;
   const project = getProjectMeta();
   const update = getLatestUpdate();
   const index = getUpdateIndex();
@@ -14,11 +22,11 @@ export default function HomePage() {
     <Report
       clientName={project.clientName}
       projectName={project.projectName}
-      engagementLead={project.engagementLead}
-      projectStart={project.startDate}
-      projectEnd={project.targetEndDate}
       update={update}
       allWeeks={index.updates.sort((a, b) => b.weekOf.localeCompare(a.weekOf))}
+      activeTab={parseTab(tabParam)}
+      sprintConfig={getSprintConfig()}
+      milestonesCatalog={getMilestonesCatalog()}
     />
   );
 }

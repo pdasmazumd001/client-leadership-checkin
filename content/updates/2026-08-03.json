@@ -1,0 +1,109 @@
+{
+  "weekOf": "2026-08-03",
+  "weekNumber": 10,
+  "reportDate": "2026-08-04",
+  "executiveSummary": "Project Monarch FSC Functional Build remains on track in Sprint 9. Design artifacts are signed off and build velocity has recovered following the pencils down period. Data mapping and integration testing paths need leadership visibility, but overall delivery confidence is moderate-high with mitigations active across workstreams.",
+  "overallStatus": "green",
+  "achievements": [
+    {
+      "id": "ach-1",
+      "title": "FSC target-state design signed off",
+      "description": "Client SMEs approved end-to-end FSC process flows and functional blueprint, unblocking Sprint 2 build workstreams.",
+      "date": "2026-06-26",
+      "impact": "Eliminates rework risk on core configuration paths."
+    },
+    {
+      "id": "ach-2",
+      "title": "Pencils down exit criteria met",
+      "description": "Change freeze lifted July 24 with zero open critical defects and regression suite green at 94% pass rate.",
+      "date": "2026-07-24",
+      "impact": "Sprint 3 build acceleration started on schedule."
+    },
+    {
+      "id": "ach-3",
+      "title": "Sprint 3 build wave 1 complete",
+      "description": "Primary FSC order-to-cash configuration delivered and unit-tested across three functional modules.",
+      "date": "2026-08-01"
+    }
+  ],
+  "workstreams": [
+    {
+      "id": "design",
+      "name": "Design",
+      "status": "green",
+      "summary": "All blueprint and functional specification deliverables complete. Design support continues in advisory capacity for build clarifications.",
+      "highlights": [
+        "Functional spec pack v2.1 published",
+        "UI/UX patterns approved for FSC screens",
+        "No open design decisions blocking build"
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "status": "yellow",
+      "summary": "Core configuration on track for Sprint 3; integration endpoints lagging by ~1 week due to environment provisioning.",
+      "highlights": [
+        "O2C configuration 78% complete",
+        "Environment refresh scheduled Aug 7",
+        "Two medium defects in workflow rules — fix in flight"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "Testing",
+      "status": "yellow",
+      "summary": "Regression automation expanded; SIT entry criteria draft under review. Test data availability is the primary constraint.",
+      "highlights": [
+        "Automated regression suite at 112 scenarios",
+        "SIT Cycle 1 plan draft with client QA",
+        "Test data refresh blocked pending client extract"
+      ]
+    },
+    {
+      "id": "data_mapping",
+      "name": "Data Mapping",
+      "status": "red",
+      "summary": "Entity mapping for three critical FSC objects remains unresolved; migration dry run at risk for Sprint 4.",
+      "highlights": [
+        "12 of 28 entities mapped and signed off",
+        "Client data dictionary gaps on custom fields",
+        "Daily working sessions scheduled with client data team"
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk-1",
+      "title": "FSC custom field mapping unresolved",
+      "level": "critical",
+      "description": "Three custom FSC objects lack signed-off source-to-target mappings, blocking migration script development and SIT data loads.",
+      "mitigation": "Executive escalation to client data owner; daily mapping workshops; interim manual load path for SIT if needed.",
+      "owner": "Data Lead"
+    },
+    {
+      "id": "risk-2",
+      "title": "Integration environment provisioning delay",
+      "level": "high",
+      "description": "Client IT has not provisioned integration sandbox credentials, compressing the integration test window in Sprint 4.",
+      "mitigation": "Mock services deployed for parallel build validation; CIO escalation in progress.",
+      "owner": "Technical Lead"
+    },
+    {
+      "id": "risk-3",
+      "title": "SIT entry criteria not finalized",
+      "level": "medium",
+      "description": "Client QA and project team have not aligned on SIT scope boundaries, risking late-cycle scope churn.",
+      "mitigation": "Workshop scheduled Aug 8; draft criteria circulated for async review.",
+      "owner": "Test Lead"
+    },
+    {
+      "id": "risk-4",
+      "title": "Client SME vacation coverage",
+      "level": "low",
+      "description": "Two key FSC SMEs unavailable Aug 11–18, potentially slowing sign-off cycles.",
+      "mitigation": "Deputy SMEs identified; decisions pre-batched before absence window.",
+      "owner": "Project Manager"
+    }
+  ]
+}

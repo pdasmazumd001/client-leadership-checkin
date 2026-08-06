@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatWeekRange } from "@/lib/utils";
 
 interface WeekSelectorProps {
   weeks: Array<{
@@ -22,7 +22,7 @@ export function WeekSelector({ weeks, activeWeek }: WeekSelectorProps) {
   return (
     <nav
       aria-label="Weekly reports"
-      className="border-b border-slate-200 bg-slate-50"
+      className="no-print border-b border-navy-800 bg-navy-950"
     >
       <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-6 py-3">
         {weeks.map((week) => (
@@ -32,14 +32,14 @@ export function WeekSelector({ weeks, activeWeek }: WeekSelectorProps) {
             className={cn(
               "inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
               week.weekOf === activeWeek
-                ? "bg-white text-brand-700 shadow-sm ring-1 ring-slate-200"
-                : "text-slate-600 hover:bg-white hover:text-slate-900",
+                ? "bg-navy-700 text-gold-400 ring-1 ring-gold-500/30"
+                : "text-navy-200 hover:bg-navy-800 hover:text-white",
             )}
           >
             <span
               className={cn("h-2 w-2 rounded-full", dotColors[week.overallStatus])}
             />
-            W{week.weekNumber} · {formatDate(week.weekOf)}
+            W{week.weekNumber} · {formatWeekRange(week.weekOf)}
           </Link>
         ))}
       </div>

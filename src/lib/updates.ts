@@ -1,6 +1,12 @@
 import fs from "fs";
 import path from "path";
-import type { ProjectMeta, WeeklyUpdate, WeeklyUpdateIndex } from "./types";
+import type {
+  MilestonesCatalog,
+  ProjectMeta,
+  SprintConfig,
+  WeeklyUpdate,
+  WeeklyUpdateIndex,
+} from "./types";
 
 const contentDir = path.join(process.cwd(), "content");
 const updatesDir = path.join(contentDir, "updates");
@@ -15,6 +21,18 @@ export function getUpdateIndex(): WeeklyUpdateIndex {
   const filePath = path.join(contentDir, "index.json");
   const raw = fs.readFileSync(filePath, "utf-8");
   return JSON.parse(raw) as WeeklyUpdateIndex;
+}
+
+export function getSprintConfig(): SprintConfig {
+  const filePath = path.join(contentDir, "sprints.json");
+  const raw = fs.readFileSync(filePath, "utf-8");
+  return JSON.parse(raw) as SprintConfig;
+}
+
+export function getMilestonesCatalog(): MilestonesCatalog {
+  const filePath = path.join(contentDir, "milestones.json");
+  const raw = fs.readFileSync(filePath, "utf-8");
+  return JSON.parse(raw) as MilestonesCatalog;
 }
 
 export function getAllWeekIds(): string[] {
@@ -43,4 +61,9 @@ export function getWeeklyUpdate(weekOf: string): WeeklyUpdate {
 
 export function getLatestUpdate(): WeeklyUpdate {
   return getWeeklyUpdate(getLatestWeekId());
+}
+
+export function parseTab(value?: string): "overview" | "timeline" | "milestones" {
+  if (value === "timeline" || value === "milestones") return value;
+  return "overview";
 }
