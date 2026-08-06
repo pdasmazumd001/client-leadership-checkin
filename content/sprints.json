@@ -66,10 +66,9 @@
     {
       "id": "lean-pm-test-support",
       "label": "Lean PM Test Support",
-      "startDate": "2026-09-18",
+      "startDate": "2026-09-21",
       "endDate": "2026-10-02",
       "status": "upcoming",
-      "weekWeight": 2,
       "features": ["PM Testing Deliverable", "SDD Deliverable"]
     }
   ]

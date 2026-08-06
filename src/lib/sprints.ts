@@ -169,7 +169,7 @@ export function groupColumnsByMonth(
 }
 
 export function getSprintColumnSpan(sprint: Sprint): number {
-  return sprint.weekWeight ?? sprint.weeks.length;
+  return sprint.weeks.length;
 }
 
 export function findColumnIndexForSprint(
